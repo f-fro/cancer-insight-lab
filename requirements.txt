@@ -1,0 +1,6 @@
+langchain-ollama
+chromadb==0.5.7
+onnxruntime
+streamlit
+python-dotenv
+requests
