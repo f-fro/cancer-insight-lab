@@ -1,2 +1,41 @@
-# cancer-insight-lab
-Open-source AI researcher that generates, critiques, and refines oncology hypotheses with full traceability — all running locally
+# 🧬 Cancer Insight Lab
+
+> **An open-source AI researcher for oncology** that generates, critiques, and refines testable hypotheses — with full traceability, local execution, and scientific honesty.
+
+![UI Screenshot](screenshot.png)
+
+Cancer Insight Lab is a **reflexive AI agent** designed to accelerate early-stage oncology discovery by simulating the thought process of a human researcher:
+- 📚 Queries real scientific literature (PubMed),
+- 💡 Generates mechanistic, falsifiable hypotheses (e.g., *"AXL drives T-cell exclusion in melanoma via STAT3 upregulation"*),
+- 🤔 Critically evaluates its own reasoning,
+- 🔁 Refines weak or incomplete ideas,
+- 📓 Maintains a transparent, versioned journal of all insights,
+- 💻 Runs **100% locally** — no cloud, no API keys, no data leaves your machine.
+
+Built with **Ollama (Llama 3.1 8B)**, **ChromaDB**, and **Streamlit**.
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- [Ollama](https://ollama.com/) (for local LLM)
+- Python 3.11+
+- Git
+
+### Setup
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/f-fro/cancer-insight-lab.git
+   cd cancer-insight-lab
+2.Create and activate a virtual environment:
+   python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+3.Install dependencies:
+pip install -r requirements.txt
+4. Create the custom Ollama model (for extended context):
+ollama create cancer-ai -f Modelfile
+5. Run the AI Researcher
+python agent.py
+6. Launch the web interface
+streamlit run ui.py
