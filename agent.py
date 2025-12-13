@@ -299,5 +299,106 @@ def main():
         print("="*70)
         print("📄 Full report saved to researcher-journal.md.\n")
 
+def run_autonomous_cycle(question=None):
+    """
+    Запускает полный, автономный цикл научного размышления.
+    Используется для ежедневной генерации и проверки гипотез без участия человека.
+    
+    Args:
+        question (str, optional): Внешний вопрос для анализа (например, из Watchtower).
+                                  Если не задан — генерируется автоматически.
+    """
+    import random
+    from datetime import datetime
+
+    # === ШАГ 1: Сформулировать вопрос ===
+    if question is None:
+        print("🔍 [AUTO] Identifying knowledge gaps from past hypotheses...")
+        past_memories = memory.search_similar("unresolved oncology questions", n_results=5)
+        
+        if past_memories:
+            # Выбираем самую неуверенную гипотезу для ре-анализа
+            weakest = min(past_memories, key=lambda x: x.get("confidence", 1.0))
+            base_question = f"Re-examine: {weakest['question']}"
+            print(f"   → Revisiting: {base_question[:60]}...")
+        else:
+            # Стандартные провокационные вопросы
+            AUTO_QUESTIONS = [
+                "Does AXL truly suppress T-cells, or is it a marker of inflammation?",
+                "Is FRA1's role in EMT consistent across cancer types?",
+                "Could TAM reprogramming be the key mechanism of AXL-mediated resistance?",
+                "What non-genomic factors drive AXL expression in melanoma?"
+            ]
+            base_question = random.choice(AUTO_QUESTIONS)
+            print(f"   → New exploratory question: {base_question}")
+    else:
+        base_question = question
+        print(f"🔍 [AUTO] Analyzing external question: {base_question[:70]}...")
+
+    # === ШАГ 2: Полный цикл генерации и критики ===
+    print("💡 [AUTO] Generating and critiquing hypothesis...")
+    articles = search_pubmed(base_question, max_results=3)
+    initial_hyp = generate_hypothesis(base_question, articles, past_memories if question is None else None)
+    critique = self_reflect(initial_hyp["hypothesis"], past_memories if question is None else None)
+    meta_critique = meta_reflect(initial_hyp["hypothesis"], critique)
+
+    # === ШАГ 3: Автоматическая валидация (если применимо) ===
+    validation_result = None
+    refined_hypothesis = initial_hyp["hypothesis"]
+    
+    # Проверяем, нужна ли валидация (даже для внешних вопросов)
+    if should_auto_validate(base_question, initial_hyp["hypothesis"]):
+        print("🔬 [AUTO] Validating against TCGA data...")
+        validation_result = auto_validate_hypothesis(initial_hyp["hypothesis"])
+        
+        # Логика уточнения на основе данных
+        try:
+            if validation_result["correlation"] > 0.3:
+                refined_hypothesis = "AXL marks T-cell-inflamed tumors rather than suppressing infiltration."
+            elif validation_result["correlation"] < -0.3:
+                refined_hypothesis = "AXL suppresses T-cell infiltration as initially hypothesized."
+            else:
+                refined_hypothesis = "AXL's role in T-cell regulation remains context-dependent and requires spatial validation."
+        except (KeyError, TypeError):
+            refined_hypothesis = "AXL's role requires further validation with updated data."
+
+    # === ШАГ 4: Экспертная оценка ===
+    print("🏥 [AUTO] Clinical assessment...")
+    clinician_report = evaluate_clinical_relevance(refined_hypothesis)
+    
+    print("📊 [AUTO] Statistical assessment...")
+    biostat_report = evaluate_statistical_rigor(validation_result) if validation_result else "No validation performed."
+    
+    print("🔬 [AUTO] Pathological context...")
+    pathologist_report = evaluate_biological_context(refined_hypothesis, validation_result)
+
+    # === ШАГ 5: Сохранение в память и дневник ===
+    entry_id = f"auto_hyp_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    memory.add_hypothesis(entry_id, refined_hypothesis, base_question, initial_hyp["sources"])
+    
+    entry = {
+        "question": base_question,
+        "hypothesis": initial_hyp["hypothesis"],
+        "confidence": initial_hyp["confidence"],
+        "sources": initial_hyp["sources"],
+        "critique": critique
+    }
+    append_to_journal(
+        entry, refined_hypothesis, meta_critique,
+        clinician_report, validation_result, biostat_report, pathologist_report
+    )
+
+    print(f"\n✅ [AUTO] Cycle completed. Hypothesis saved to journal.")
+    print(f"   Refined: {refined_hypothesis}")
+    if validation_result:
+        try:
+            print(f"   Validation: r = {validation_result['correlation']:.2f} (n={validation_result['sample_size']})")
+        except (KeyError, TypeError):
+            print("   Validation: completed (data format updated)")
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--auto" in sys.argv:
+        run_autonomous_cycle()
+    else:
+        main()

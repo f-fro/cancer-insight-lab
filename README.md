@@ -43,6 +43,8 @@ python agent.py
 6. Launch the web interface
 streamlit run ui.py
 
+![UI Screenshot](screenshot1.png)
+
 
 ## 🔬 Hypothesis validation
 

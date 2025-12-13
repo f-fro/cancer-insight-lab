@@ -1908,3 +1908,45 @@ Tumor-associated macrophages (TAMs) are a type of immune cell that infiltrate tu
 
 ## Refined Hypothesis
 > FRA1 may contribute to EMT in LUAD, but its effect on VIM expression is modest
+
+# Cancer Insight Lab | 2025-12-13 20:20
+
+## Question
+> How would intermittent vs. continuous AXL inhibition affect the evolutionary trajectory of resistant clones?
+
+## Initial Hypothesis
+> Intermittent AXL inhibition may favor the emergence of resistant clones with stable AXL expression, whereas continuous inhibition may select for EMT-related mutations.
+
+## Refined Hypothesis
+> AXL marks T-cell-inflamed tumors rather than suppressing infiltration.
+
+**Confidence**: 0.70
+
+**Sources**: None (based on memory/knowledge)
+
+## Critique
+> Based on the text, here are the requested elements:
+
+**Main Flaw**: The main flaw in the current understanding of AXL is that it is considered a transient adaptive state rather than a stable cellular 
+
+## Meta-Reflection
+> Intermittent AXL inhibition allows resistant clones to emerge due to incomplete suppression.
+
+## Validation (TCGA Data)
+- **Genes**: AXL vs CD8A
+- **Correlation**: r = 0.43 (p = 0.001)
+- **Sample**: n = 471 (SKCM (Melanoma))
+
+## Statistical Assessment
+> The correlation between AXL and CD8A genes appears to be statistically significant (p=0.001), suggesting a moderate positive relationship (r=0.43) with a narrow confidence interval (95% CI: 0.35–0.50). However, the large sample size (n=471) increases
+
+## Pathological Context
+> In the tumor microenvironment of skin cutaneous melanoma (SKCM), AXL expression is associated with an increased presence of CD8+ T cells, indicating that AXL marks tumors with a robust T-cell infiltration rather than suppressing it. This spatial patt
+
+## Clinical Assessment
+- **Biomarker**: Failed
+- **Trial Design**: Failed
+- **Side Effects**: Failed
+- **Relevant Trials**: Failed
+
+---
