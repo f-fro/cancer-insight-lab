@@ -39,3 +39,17 @@ ollama create cancer-ai -f Modelfile
 python agent.py
 6. Launch the web interface
 streamlit run ui.py
+
+
+## 🔬 Hypothesis validation
+
+Hypothesis: *“AXL suppresses CD8+ T-cell infiltration.”*
+
+⚠️ **Not confirmed by TCGA-SKCM data**:
+- Correlation between AXL and CD8A: **r = 0.43 (p < 0.001)** — positive, not negative.
+- Graph: [link to image](validation_axl_cd8a.png)
+
+💡 **Conclusion**: AXL may be a marker of an inflammatory microenvironment rather than an immune response suppressor. The hypothesis needs to be refined — perhaps AXL affects the functional state of T cells rather than their number.
+
+
+Translated with DeepL.com (free version)
