@@ -2,8 +2,11 @@
 
 > **An open-source AI researcher for oncology** that generates, critiques, and refines testable hypotheses — with full traceability, local execution, and scientific honesty.
 
+<<<<<<< HEAD
 ![UI Screenshot](screenshot.png)
 
+=======
+>>>>>>> c333827 (Add ENTERPRISE.md and update README)
 Cancer Insight Lab is a **reflexive AI agent** designed to accelerate early-stage oncology discovery by simulating the thought process of a human researcher:
 - 📚 Queries real scientific literature (PubMed),
 - 💡 Generates mechanistic, falsifiable hypotheses (e.g., *"AXL drives T-cell exclusion in melanoma via STAT3 upregulation"*),
@@ -51,4 +54,8 @@ Hypothesis: *“AXL suppresses CD8+ T-cell infiltration.”*
 
 💡 **Conclusion**: AXL may be a marker of an inflammatory microenvironment rather than an immune response suppressor. The hypothesis needs to be refined — perhaps AXL affects the functional state of T cells rather than their number.
 
+<<<<<<< HEAD
 > 💼 For enterprise licensing or custom integrations, see [ENTERPRISE.md](ENTERPRISE.md).
+=======
+> 💼 For enterprise licensing or custom integrations, see [ENTERPRISE.md](ENTERPRISE.md).
+>>>>>>> c333827 (Add ENTERPRISE.md and update README)

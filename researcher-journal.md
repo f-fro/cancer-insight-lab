@@ -1788,3 +1788,123 @@ You're right to be cautious about correlation vs. causation, as it's a common pi
 > The root cause of the flaw is unclear or incomplete information.
 
 ---
+
+# Cancer Insight Lab | 2025-12-13 11:05
+
+## Question
+> Refined hypothesis: “AXL-expressing tumor cells may create conditions for T-cell infiltration but block their cytotoxic activity via PD-L1.”
+
+## Initial Hypothesis
+> AXL-expressing tumor cells may create conditions for T-cell infiltration but block their cytotoxic activity via PD-L1.
+
+**Confidence**: 0.80
+
+**Sources**: [PMID:PMID:41378339](https://pubmed.ncbi.nlm.nih.gov/PMID:41378339/), [PMID:PMID:41377435](https://pubmed.ncbi.nlm.nih.gov/PMID:41377435/)
+
+## Critique
+> It appears you're exploring the complex relationship between tumor heterogeneity, immune evasion mechanisms, and potential therapeutic targets. Let's break down your thoughts:
+
+### 1. **Tumor Heteroge
+
+## Meta-Reflection
+> Tumor cell heterogeneity and immune evasion mechanisms contribute to flawed hypothesis assumptions.
+
+---
+
+# Cancer Insight Lab | 2025-12-13 13:32
+
+## Question
+> Could AXL inhibition reprogram tumor-associated macrophages (TAMs) from M2 to M1 phenotype?
+
+## Initial Hypothesis
+> AXL inhibition reprograms tumor-associated macrophages from M2 to M1 phenotype
+
+## Refined Hypothesis
+> AXL marks T-cell-inflamed tumors rather than suppressing infiltration.
+
+**Confidence**: 0.80
+
+**Sources**: None (based on memory/knowledge)
+
+## Critique
+> Let's evaluate the evolutionary plausibility of this hypothesis in the context of tumor progression.
+
+**Background**
+
+Tumor-associated macrophages (TAMs) are a type of immune cell that infiltrate tumo
+
+## Meta-Reflection
+> Evolutionary pressures would not favor a sudden shift in macrophage polarization dynamics.
+
+## Validation (TCGA Data)
+- **Genes**: AXL vs CD8A
+- **Correlation**: r = 0.43 (p = 0.001)
+- **Sample**: n = 471 (SKCM (Melanoma))
+
+## Clinical Assessment
+- **Biomarker**: Failed to generate
+- **Trial Design**: Failed to generate
+- **Side Effects**: Failed to generate
+- **Relevant Trials**: Failed to retrieve trials
+
+---# Cancer Insight Lab | 2025-12-13 16:00
+
+## Question
+> Does AXL co-express with PD-L1 in melanoma? Is this consistent with its role in immune evasion?
+
+## Initial Hypothesis
+> AXL-high melanomas upregulate PD-L1 to suppress T-cell function.
+
+**Confidence**: 0.75  
+**Sources**: Prior memory, literature synthesis
+
+## Validation Method
+- **Dataset**: TCGA SKCM (n=443)
+- **Genes**: AXL vs PDCD1LG2 (PD-L1)
+- **Method**: Spearman correlation (mRNA RSEM)
+
+## Validation Result
+- **Correlation**: r = 0.57 (p = 4.58e-39)  
+- **Interpretation**: Strong positive correlation → supports model of adaptive immune resistance.  
+- **Context**: This aligns with prior finding that AXL correlates with CD8A (r=0.43), suggesting AXL marks "hot" tumors that then use PD-L1 to evade immunity.
+
+![AXL vs PD-L1](validation/axl_vs_pdl1.png)
+
+## Refined Hypothesis
+> AXL is a marker of T-cell-inflamed melanoma and may drive adaptive immune resistance via PD-L1 upregulation.
+
+**Refined Confidence**: 0.85
+
+## Critique
+> Assumes correlation implies functional link; needs spatial validation (co-localization).
+
+## Meta-Reflection
+> Overlooked the possibility that AXL might be a consequence, not driver, of inflammation.
+
+## Clinical Assessment
+- **Biomarker**: AXL + PD
+
+# Cancer Insight Lab | 2025-12-13 17:30
+
+## Question
+> Does FRA1 (FOSL1) drive EMT in lung adenocarcinoma via VIM upregulation?
+
+## Initial Hypothesis
+> FRA1 promotes EMT in lung cancer by upregulating vimentin (VIM).
+
+**Confidence**: 0.80  
+**Sources**: Prior memory, literature on FRA1 in EMT
+
+## Validation Method
+- **Dataset**: TCGA LUAD (n=503)
+- **Genes**: FOSL1 vs VIM
+- **Method**: Spearman correlation (mRNA RSEM)
+
+## Validation Result
+- **Correlation**: r = 0.19 (p = 1.94e-5)  
+- **Interpretation**: Weak but statistically significant positive correlation → supports role of FRA1 in EMT, though effect size is small.
+
+![FRA1 vs VIM](validation/fra1_vs_vim.png)
+
+## Refined Hypothesis
+> FRA1 may contribute to EMT in LUAD, but its effect on VIM expression is modest

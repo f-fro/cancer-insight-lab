@@ -1,0 +1,19 @@
+# Dockerfile
+FROM ollama/ollama:0.1.46
+
+# Установка Python и зависимостей
+RUN apt-get update && apt-get install -y python3 python3-pip
+
+# Копируем зависимости первыми (для кэширования)
+COPY requirements.txt .
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Копируем проект
+COPY . /app
+WORKDIR /app
+
+# Загружаем модель (это займёт 2–5 минут при первом деплое)
+RUN ollama pull llama3.1:8b
+
+# Запуск: сначала ollama serve в фоне, потом агент и UI
+CMD sh -c "ollama serve & sleep 10 && python3 agent.py > agent.log 2>&1 & streamlit run ui.py --server.port=8501 --server.address=0.0.0.0"
