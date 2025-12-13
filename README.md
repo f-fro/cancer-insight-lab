@@ -51,5 +51,4 @@ Hypothesis: *“AXL suppresses CD8+ T-cell infiltration.”*
 
 💡 **Conclusion**: AXL may be a marker of an inflammatory microenvironment rather than an immune response suppressor. The hypothesis needs to be refined — perhaps AXL affects the functional state of T cells rather than their number.
 
-
-Translated with DeepL.com (free version)
+> 💼 For enterprise licensing or custom integrations, see [ENTERPRISE.md](ENTERPRISE.md).
