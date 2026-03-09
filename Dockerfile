@@ -6,7 +6,8 @@ RUN apt-get update && apt-get install -y curl gcc git
 
 # Установка Ollama
 RUN curl -fsSL https://ollama.com/install.sh | sh
-RUN ollama pull llama3.1:8b
+ARG OLLAMA_PULL_MODEL=llama3.1:8b
+RUN ollama pull ${OLLAMA_PULL_MODEL}
 
 # Настройка пользователя (требование HF Spaces)
 RUN useradd -m -u 1000 user
